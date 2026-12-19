@@ -1,4 +1,4 @@
-# Семестровый проект. Вариант №3 — Управление закупками и поставщиками
+# Вариант №3 - Управление закупками и поставщиками
 
 ## Описание проекта
 
@@ -41,9 +41,9 @@ docker compose up -d --wait postgres
 .\mvnw.cmd spring-boot:run
 ```
 
-После запуска открыть Swagger по адресу [http://localhost:8081/swagger-ui/index.html](http://localhost:8081/swagger-ui/index.html).
+После запуска открыть Swagger по адресу http://localhost:8081/swagger-ui/index.html
 
-В файле [procurement.sql](procurement.sql) находится дамп структуры PostgreSQL. При запуске приложения Hibernate создаёт или обновляет таблицы, а начальные пользователи и роли добавляются автоматически.
+В файле procurement.sql находится дамп структуры PostgreSQL. При запуске приложения Hibernate создаёт или обновляет таблицы, а начальные пользователи и роли добавляются автоматически.
 
 ## Роли пользователей
 
