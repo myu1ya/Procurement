@@ -1,0 +1,39 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  application:
+    name: procurement
+  datasource:
+    url: jdbc:postgresql://localhost:5434/procurement
+    username: procurement
+    password: procurement
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+  cache:
+    type: caffeine
+    caffeine:
+      spec: maximumSize=1000, expireAfterWrite=5m
+
+server:
+  port: 8081
+app:
+  jwt:
+    secret: ${JWT_TOKEN:${random.value}${random.value}}
+    access_token: 
+      duration:
+        minute: 5
+        second: 300
+      cookie_name: access_token
+    refresh_token: 
+      duration:
+        day: 7
+        second: 604800
+      cookie_name: refresh_token

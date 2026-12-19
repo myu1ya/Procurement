@@ -1,0 +1,41 @@
+package ru.university.procurement.subcriber;
+
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Component;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import ru.university.procurement.dto.ReportComplitedEvent;
+import ru.university.procurement.dto.ReportRequestedEvent;
+
+@Slf4j
+@Component
+@RequiredArgsConstructor
+public class ReportEventSubscriber {
+
+    private final ApplicationEventPublisher eventPublisher;
+
+    @Async("taskExecutor")
+    @EventListener
+    public void handleReportRequested(ReportRequestedEvent event) {
+        log.info("[Поток : {}] Генерация отчета {} от {}",
+                Thread.currentThread().getName(),
+                event.reportId(),
+                event.requestedAt());
+
+        try {
+            Thread.sleep(3000);
+        } catch (Exception e) {
+            Thread.currentThread().interrupt();
+        }
+
+        log.info("[Поток : {}] Отчет сгенерирован {}",
+                Thread.currentThread().getName(),
+                event.reportId());
+
+        eventPublisher.publishEvent(
+                new ReportComplitedEvent(event.reportId(), "COMPLETED"));
+    }
+}
