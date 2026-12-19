@@ -36,10 +36,8 @@
 
 Для запуска необходимо установить Java и Docker Desktop. Открыть терминал в папке проекта и выполнить команды:
 
-```powershell
 docker compose up -d --wait postgres
 .\mvnw.cmd spring-boot:run
-```
 
 После запуска открыть Swagger по адресу http://localhost:8081/swagger-ui/index.html
 
@@ -55,7 +53,7 @@ docker compose up -d --wait postgres
 | manager | manager | PROCUREMENT_APPROVER | Управление поставщиками, выбор предложения, создание и приёмка заказа |
 | admin | admin | ADMIN | Доступ ко всем основным операциям, удаление записей и создание пользователей |
 
-У пользователей `user` и `manager` также сохраняются базовые роли `USER` и `MANAGER`. Проверка прав выполняется через аннотацию `@PreAuthorize`.
+У пользователей user и manager также сохраняются базовые роли USER и MANAGER. Проверка прав выполняется через аннотацию @PreAuthorize.
 
 ## Основные запросы
 
@@ -77,9 +75,7 @@ docker compose up -d --wait postgres
 
 Для запуска всех тестов при работающем PostgreSQL необходимо выполнить:
 
-```powershell
 .\mvnw.cmd test
-```
 
 По результатам последней проверки успешно прошли все 36 тестов.
 
